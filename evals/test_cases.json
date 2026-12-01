@@ -1,0 +1,31 @@
+{
+  "description": "全维度星座 Skill 的确定性脚本评测集。运行: python3 evals/run_evals.py",
+  "cases": [
+    {
+      "name": "完整模式输出全盘结构",
+      "args": ["--birth", "2000-06-21 17:05", "--city", "北京", "--target-date", "2026-12-01", "--horizon", "3m"],
+      "assert": {"input.mode": "full", "natal_chart.positions.sun.sign": "巨蟹座", "natal_chart.angles.ascendant": "天蝎座", "meta.tokenFriendly": true}
+    },
+    {
+      "name": "无出生时间不推算上升",
+      "args": ["--birth", "1992-12-22", "--city", "北京", "--target-date", "2026-12-01"],
+      "assert": {"input.mode": "no_time", "natal_chart.angles.ascendant": null, "natal_chart.positions.moon.sign": null}
+    },
+    {
+      "name": "太阳星座模式只做天象",
+      "args": ["--target-date", "2026-12-01"],
+      "assert": {"input.mode": "sun_sign", "natal_chart.mode": "transit_only", "natal_chart.positions": {}}
+    },
+    {
+      "name": "水逆窗口识别",
+      "args": ["--birth", "1992-12-22 08:00", "--target-date", "2026-10-30", "--horizon", "1m"],
+      "assert": {"transits.activeRetrogrades.0.planet": "水星"}
+    },
+    {
+      "name": "对宫轴统计存在",
+      "args": ["--birth", "2000-06-21 17:05", "--city", "北京", "--target-date", "2026-12-01"],
+      "assert": {"natal_chart.axisEmphasis.counts.4/10": 4}
+    }
+  ],
+  "schema_required_keys": ["input", "location", "limits", "natal_chart", "transits", "meta"]
+}

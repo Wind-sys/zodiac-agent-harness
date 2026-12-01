@@ -1,0 +1,4 @@
+# 6.x 依赖 libephemeris（Rust 源码编译，缺少 wheel 时安装易失败），故锁定 <6
+kerykeion>=4.0.0,<6
+timezonefinder>=6.5.0
+geopy>=2.4.0

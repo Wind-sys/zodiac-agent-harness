@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 虚拟环境
+.venv/
+
+# kerykeion 地名/星历缓存
+cache/
+
+# macOS
+.DS_Store
