@@ -14,16 +14,21 @@
 
 ## 安装
 
+推荐 Python 3.12（3.13/3.14 缺少部分预编译包，可能触发本地编译）：
+
 ```bash
-pip install -r scripts/requirements.txt
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r scripts/requirements.txt
 ```
+
+依赖已锁定 `kerykeion>=4.0.0,<6`：6.x 依赖 `libephemeris`（Rust 混合包），缺少 wheel 的平台需要 Rust 工具链才能安装。
 
 未安装依赖时脚本会降级到内置近似模式，并在 JSON 的 `limits` 中说明。
 
 ## 使用
 
 ```bash
-python3 scripts/astrology_engine.py \
+.venv/bin/python scripts/astrology_engine.py \
   --birth "2000-06-21 17:05" --city "北京" \
   --house-system "W" --target-date "2026-12-01" --horizon "3m"
 ```
@@ -35,7 +40,7 @@ python3 scripts/astrology_engine.py \
 ## 评测
 
 ```bash
-python3 evals/run_evals.py
+.venv/bin/python evals/run_evals.py
 ```
 
 覆盖完整模式、无出生时间、无出生日期、水逆窗口、对宫轴统计，并校验输出结构。
